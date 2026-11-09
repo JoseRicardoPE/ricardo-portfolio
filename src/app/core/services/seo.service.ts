@@ -76,6 +76,8 @@ export class SeoService {
       property: 'og:url',
       content: new URL(this.document.location.pathname, 'https://portfolioricardo.com').href,
     });
+
+    this.updateCanonicalUrl();
   }
 
   updateRobots(indexable: boolean): void {
@@ -83,5 +85,27 @@ export class SeoService {
       name: 'robots',
       content: indexable ? 'index, follow' : 'noindex, follow',
     });
+  }
+
+  updateCanonicalUrl(): void {
+    const baseUrl = 'https://portfolioricardo.com';
+    const pathname = this.document.location.pathname;
+
+    const normalizePath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+
+    const canonicalUrl = new URL(normalizePath, baseUrl).href;
+
+    let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+    if (!canonical) {
+      canonical = this.document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
+  }
+
+  removeCanonicalUrl(): void {
+    this.document.querySelector('link[rel="canonical"]')?.remove();
   }
 }
