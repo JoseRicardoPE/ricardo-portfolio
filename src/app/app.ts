@@ -43,11 +43,16 @@ export class App {
       | {
           titleKey: string;
           descriptionKey: string;
+          noindex?: boolean;
         }
       | undefined;
 
     if (!seo) return;
 
+    if (route.snapshot.routeConfig?.path === 'projects/:slug') return;
+
     this.seoService.updateMetadata(seo.titleKey, seo.descriptionKey);
+
+    this.seoService.updateRobots(!seo.noindex);
   }
 }

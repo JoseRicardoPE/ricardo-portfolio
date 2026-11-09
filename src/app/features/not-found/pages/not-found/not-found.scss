@@ -1,0 +1,65 @@
+@use '../../../../../styles/abstracts' as ds;
+
+.not-found {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: ds.$grid-margin-vertical-mobile ds.$grid-margin-horizontal-mobile;
+}
+.not-found__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: ds.calculateRem(1200px);
+    margin-inline: auto;
+    text-align: center;
+}
+
+.not-found__visual {
+    width: 100%;
+    max-width: ds.calculateRem(600px);
+    aspect-ratio: 16 / 9;
+    background-image: var(--image-not-found);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.not-found__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: ds.$grid-gutter-mobile-lg;
+    margin-top: ds.calculateRem(32px);
+}
+
+.not-found__title {
+    @include ds.typography(ds.$font-family-display,
+        ds.$font-size-4xl,
+        ds.$font-weight-bold );
+    color: var(--color-text-primary);
+    text-align: center;
+}
+
+.not-found__description {
+    @include ds.typography(ds.$font-family-body,
+        ds.$font-size-lg,
+        ds.$font-weight-regular,
+        ds.$line-height-relaxed );
+    color: var(--color-text-secondary);
+    max-width: 480px;
+}
+
+@include ds.desktop {
+    .not-found {
+        padding: ds.$grid-margin-vertical-desktop-md ds.$grid-margin-horizontal-desktop;
+    }
+    .not-found__title {
+        font-size: ds.$font-size-6xl;
+    }
+    .not-found__description {
+        font-size: ds.$font-size-xl;
+    }
+}

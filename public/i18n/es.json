@@ -19,6 +19,10 @@
     "contact": {
       "title": "Contacto | Ricardo Pacheco",
       "description": "Contacta con Ricardo Pacheco, Frontend Engineer especializado en Angular, para oportunidades laborales y colaboración en proyectos."
+    },
+    "notFound": {
+      "title": "Página no encontrada | Ricardo Pacheco",
+      "description": "La página solicitada no existe o ha cambiado de ubicación."
     }
   },
   "theme": {
@@ -257,5 +261,11 @@
     "role": {
       "role": "Ingeniero Frontend"
     }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o ha cambiado de ubicación.",
+    "backHome": "Volver al inicio",
+    "imageAlt": "Ilustración tecnológica del error 404"
   }
 }
