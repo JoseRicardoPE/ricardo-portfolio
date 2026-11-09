@@ -55,6 +55,13 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '',
+    loadComponent: () => import('./features/not-found/pages/not-found/not-found').then((m) => m.NotFound),
+    data: {
+      seo: {
+        titleKey: 'seo.notFound.title',
+        descriptionKey: 'seo.notFound.description',
+        noindex: true,
+      },
+    },
   },
 ];

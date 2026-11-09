@@ -1,10 +1,9 @@
-
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
-
+import { HttpErrorResponse } from '@angular/common/http';
 import { CaseStudyService } from '../../services/case-study.service';
 import { CasesStudy as CaseStudyModel } from '../../models/case-study.model';
 import { LoadStatus } from '../../../../shared/models/load-status.model';
@@ -13,9 +12,12 @@ import { ButtonLink } from '../../../../design-system/button-link/button-link';
 import { Tag } from '../../../../design-system/tag/tag';
 import { AppLanguageService } from '../../../../core/services/app-language.service';
 import { ProjectOverview } from '../../components/project-overview/project-overview';
+import { SeoService } from '../../../../core/services/seo.service';
 
 type CaseStudyState =
-  | { status: Extract<LoadStatus, 'loading' | 'error'>; data: null }
+  | { status: 'loading'; data: null }
+  | { status: 'not-found'; data: null}
+  | { status: 'error'; data: null }
   | { status: 'success'; data: CaseStudyModel };
 
 @Component({
@@ -29,6 +31,7 @@ export class CaseStudy {
   private readonly route = inject(ActivatedRoute);
   private readonly caseStudyService = inject(CaseStudyService);
   private readonly languageService = inject(AppLanguageService);
+  private readonly seoService = inject(SeoService);
 
   readonly language = this.languageService.language;
 
@@ -44,22 +47,18 @@ export class CaseStudy {
         }
 
         return this.caseStudyService.getCasesStudyBySlug(slug).pipe(
-          map(
-            ({ data }): CaseStudyState => ({
-              status: 'success',
-              data,
-            }),
-          ),
+          map(({ data }): CaseStudyState => ({
+            status: 'success',
+            data,
+          })),
           startWith<CaseStudyState>({
             status: 'loading',
             data: null,
           }),
-          catchError(() =>
-            of<CaseStudyState>({
-              status: 'error',
-              data: null,
-            }),
-          ),
+          catchError((error: unknown) => of<CaseStudyState>({
+            status: error instanceof HttpErrorResponse && error.status === 404 ? 'not-found' : 'error',
+            data: null,
+          })),
         );
       }),
     ),
@@ -70,4 +69,48 @@ export class CaseStudy {
       } as CaseStudyState,
     },
   );
+
+  constructor() {
+    effect(() => {
+      const currentState = this.state();
+      const language = this.language();
+
+      if (currentState.status === 'loading') {
+        this.seoService.updateMetadata(
+          'seo.caseStudy.title',
+          'seo.caseStudy.description',
+        );
+        return;
+      }
+
+      if (currentState.status === 'not-found') {
+        const title = language === 'es' ? 'Proyecto no encontrado | Ricardo Pacheco' : 'Project not found | Ricardo Pacheco';
+        const description = language === 'es' ? 'No se encontró información del proyecto solicitado.' : ' The requested project information could not be found.';
+
+        this.seoService.updateCustomMetadata(title, description);
+        this.seoService.updateRobots(false);
+        return;
+      }
+
+      if (currentState.status === 'error') {
+        const title = language === 'es' ? 'Proyecto no disponible | Ricardo Pacheco' : 'Project not available | Ricardo Pacheco';
+        const description = language === 'es' ? 'No fue posible cargar la información del proyecto solicitado.' : 'The requested project information could not be loaded.';
+
+        this.seoService.updateCustomMetadata(title, description);
+        this.seoService.updateRobots(false);
+        return;
+      }
+
+      if (currentState.status !== 'success') return;
+
+      const caseStudy = currentState.data.project;
+      
+      this.seoService.updateCustomMetadata(
+        `${caseStudy.title} | Ricardo Pacheco`,
+        caseStudy.shortDescription[language],
+      );
+
+      this.seoService.updateRobots(true);
+    });
+  }
 }

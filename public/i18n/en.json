@@ -19,6 +19,10 @@
     "contact": {
       "title": "Contact | Ricardo Pacheco",
       "description": "Get in touch with Ricardo Pacheco, an Angular-focused Frontend Engineer, for career opportunities and project collaborations."
+    },
+    "notFound": {
+      "title": "Page Not Found | Ricardo Pacheco",
+      "description": "The page you're looking for doesn't exist or has moved. Return to the home page to explore my portfolio."
     }
   },
   "theme": {
@@ -257,5 +261,11 @@
     "role": {
       "role": "Frontend Engineer"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has moved.",
+    "backHome": "Back to home",
+    "imageAlt": "Technology-themed illustration of the 404 error"
   }
 }
