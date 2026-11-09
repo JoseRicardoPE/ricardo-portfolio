@@ -9,6 +9,7 @@ import {
   DestroyRef,
   effect,
   untracked,
+  signal
 } from '@angular/core';
 import { ProjectCard } from '../../../../design-system/project-card/project-card';
 import { Project } from '../../models/project.model';
@@ -33,6 +34,7 @@ export class ProjectsSection {
   readonly projects = input.required<readonly Project[]>();
   readonly language = this.appLanguageService.language;
   readonly layout = input<Layout>('grid');
+  readonly carouselAnnouncement = signal('');
 
   private readonly scrollSpeed = 25;
   private animationFrameId = 0;
@@ -160,6 +162,13 @@ export class ProjectsSection {
     this.position += direction === 'next' ? distance : -distance;
     this.normalizePosition();
     this.renderPosition();
+
+    const projects = this.projects();
+    if (projects.length > 0) {
+      const index = Math.floor(this.position / distance) % projects.length;
+      const project = projects[index];
+      this.carouselAnnouncement.set(project.title);
+    }
   }
 
   onPointerDown(event: PointerEvent): void {
