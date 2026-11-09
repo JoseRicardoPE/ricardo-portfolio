@@ -54,5 +54,9 @@ export class App {
     this.seoService.updateMetadata(seo.titleKey, seo.descriptionKey);
 
     this.seoService.updateRobots(!seo.noindex);
+
+    if (seo.noindex) {
+      this.seoService.removeCanonicalUrl();
+    }
   }
 }

@@ -89,6 +89,7 @@ export class CaseStudy {
 
         this.seoService.updateCustomMetadata(title, description);
         this.seoService.updateRobots(false);
+        this.seoService.removeCanonicalUrl();
         return;
       }
 
@@ -98,6 +99,7 @@ export class CaseStudy {
 
         this.seoService.updateCustomMetadata(title, description);
         this.seoService.updateRobots(false);
+        this.seoService.removeCanonicalUrl();
         return;
       }
 
