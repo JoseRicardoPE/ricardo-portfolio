@@ -106,10 +106,14 @@
                 </app-nav-item>
             </nav>
             <div class="header__mobile-actions">
-                <app-language-selector></app-language-selector>
+                <app-language-selector
+                    (click)="closeMenu()"
+                ></app-language-selector>
                 <app-theme-toggle
                     [theme]="theme()"
-                    (themeChange)="setTheme($event)"></app-theme-toggle>
+                    (themeChange)="setTheme($event)"
+                    (click)="closeMenu()"
+                ></app-theme-toggle>
             </div>
         </div>
     }

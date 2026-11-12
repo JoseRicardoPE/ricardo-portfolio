@@ -1,18 +1,32 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed, inject } from '@angular/core';
 import { TextLink } from '../text-link/text-link';
 import { Icon } from '../icon/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ContactCard as contactModel } from './models/contact-card.model';
+import { AppLanguageService } from '../../core/services/app-language.service';
 
 @Component({
   selector: 'app-contact-card',
   imports: [TextLink, Icon, TranslatePipe],
   templateUrl: './contact-card.html',
   styleUrl: './contact-card.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactCard {
-  readonly options: contactModel[] = [
+  private readonly languageService = inject(AppLanguageService);
+  private readonly whatsappPhone = '573112360676';
+  private readonly whatsappMessages = {
+    es: 'Hola Ricardo, vi tu portfolio y me gustaría ponerme en contacto contigo para conversar sobre una oportunidad profesional.',
+    en: 'Hi Ricardo, I visited your portfolio and would like to get in touch with you to discuss a professional opportunity.',
+  };
+  
+  private whatsappUrl = computed(() => {
+    const language = this.languageService.language();
+    const message = this.whatsappMessages[language];
+    return `https://wa.me/${this.whatsappPhone}?text=${encodeURIComponent(message)}`;
+  });
+
+  readonly options = computed<contactModel[]>(() => [
     {
       id: 'email',
       icon: 'email',
@@ -20,7 +34,7 @@ export class ContactCard {
       description: 'contact.options.email.description',
       actionLabel: 'contact.options.email.action',
       href: 'mailto:ricardo1981.dev@gmail.com',
-      ariaLabel: 'contact.options.email.arialabel'
+      ariaLabel: 'contact.options.email.arialabel',
     },
     {
       id: 'linkedin',
@@ -29,7 +43,7 @@ export class ContactCard {
       description: 'contact.options.linkedin.description',
       actionLabel: 'contact.options.linkedin.action',
       href: 'https://linkedin.com/in/ricardo-pacheco-escobar',
-      ariaLabel: 'contact.options.linkedin.arialabel'
+      ariaLabel: 'contact.options.linkedin.arialabel',
     },
     {
       id: 'github',
@@ -38,7 +52,7 @@ export class ContactCard {
       description: 'contact.options.github.description',
       actionLabel: 'contact.options.github.action',
       href: 'https://github.com/JoseRicardoPE',
-      ariaLabel: 'contact.options.github.arialabel'
+      ariaLabel: 'contact.options.github.arialabel',
     },
     {
       id: 'whatsapp',
@@ -46,8 +60,8 @@ export class ContactCard {
       title: 'contact.options.whatsapp.title',
       description: 'contact.options.whatsapp.description',
       actionLabel: 'contact.options.whatsapp.action',
-      href: 'https://wa.me/3112360676',
-      ariaLabel: 'contact.options.whatsapp.arialabel'
+      href: this.whatsappUrl(),
+      ariaLabel: 'contact.options.whatsapp.arialabel',
     },
-  ]
+  ])
 }

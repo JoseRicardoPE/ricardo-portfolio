@@ -53,12 +53,17 @@
 }
 
 .header__mobile-menu {
+    position: absolute;
     display: flex;
     flex-direction: column;
     gap: ds.$space-6;
     width: 100%;
+    top: 100%;
+    left: 0;
     padding: ds.$space-6;
     background-color: var(--color-background-primary);
+    box-shadow: var(--shadow-header);
+    z-index: 10;
 }
 
 .header__mobile-navigation {

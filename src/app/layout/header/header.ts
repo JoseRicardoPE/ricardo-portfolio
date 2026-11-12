@@ -1,4 +1,11 @@
-import { Component, ChangeDetectionStrategy, signal, inject } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  signal,
+  inject,
+  HostListener,
+  ElementRef,
+} from '@angular/core';
 import { Icon } from '../../design-system/icon/icon';
 import { NavItem } from '../../design-system/nav-item/nav-item';
 import { LanguageSelector } from '../../design-system/language-selector/language-selector';
@@ -16,6 +23,7 @@ import { ThemeToggleService } from '../../core/services/theme-toggle.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly themeToggleService = inject(ThemeToggleService);
 
   readonly isMenuOpen = signal(false);
@@ -31,5 +39,21 @@ export class Header {
 
   setTheme(theme: theme): void {
     this.themeToggleService.setTheme(theme);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.isMenuOpen()) return;
+
+    const target = event.target;
+
+    if (target instanceof Node && !this.elementRef.nativeElement.contains(target)) {
+      this.closeMenu();
+    }
+  }
+
+  @HostListener('document: keydown.escape')
+  onEscapeKey(): void {
+    this.closeMenu();
   }
 }
