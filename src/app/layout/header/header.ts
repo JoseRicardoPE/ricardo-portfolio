@@ -18,6 +18,10 @@ import { ThemeToggleService } from '../../core/services/theme-toggle.service';
 @Component({
   selector: 'app-header',
   imports: [Icon, NavItem, LanguageSelector, ThemeToggle, RouterLink, TranslatePipe],
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+    '(document: keydown.escape)': 'onEscapeKey()',
+  },
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,7 +45,6 @@ export class Header {
     this.themeToggleService.setTheme(theme);
   }
 
-  @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     if (!this.isMenuOpen()) return;
 
@@ -52,7 +55,6 @@ export class Header {
     }
   }
 
-  @HostListener('document: keydown.escape')
   onEscapeKey(): void {
     this.closeMenu();
   }
