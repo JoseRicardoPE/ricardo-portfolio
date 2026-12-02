@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -11,4 +11,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 export class NavItem {
   readonly label = input.required<string>();
   readonly route = input.required<string>();
+  readonly activated = output<void>();
+
+  onClick(): void {
+    this.activated.emit();
+  }
 }

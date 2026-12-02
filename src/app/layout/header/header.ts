@@ -1,9 +1,9 @@
+
 import {
   Component,
   ChangeDetectionStrategy,
   signal,
   inject,
-  HostListener,
   ElementRef,
 } from '@angular/core';
 import { Icon } from '../../design-system/icon/icon';
@@ -20,7 +20,7 @@ import { ThemeToggleService } from '../../core/services/theme-toggle.service';
   imports: [Icon, NavItem, LanguageSelector, ThemeToggle, RouterLink, TranslatePipe],
   host: {
     '(document:click)': 'onDocumentClick($event)',
-    '(document: keydown.escape)': 'onEscapeKey()',
+    '(document:keydown.escape)': 'onEscapeKey()',
   },
   templateUrl: './header.html',
   styleUrl: './header.scss',
@@ -50,8 +50,8 @@ export class Header {
 
     const target = event.target;
 
-    if (target instanceof Node && !this.elementRef.nativeElement.contains(target)) {
-      this.closeMenu();
+    if (target instanceof Node && !this.elementRef.nativeElement.contains(event.target)) {
+        this.closeMenu();
     }
   }
 

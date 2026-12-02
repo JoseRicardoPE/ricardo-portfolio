@@ -3,6 +3,7 @@
     [routerLink]="route()"
     routerLinkActive="nav-item--active"
     [routerLinkActiveOptions]="{ exact: true}"
+    (click)="onClick()"
 >
     {{ label() }}
 </a>
