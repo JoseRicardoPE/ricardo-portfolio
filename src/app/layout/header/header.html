@@ -82,26 +82,29 @@
             <nav
                 class="header__mobile-navigation"
                 [attr.aria-label]="'header.mainNavigation' | translate"
-                (click)="closeMenu()"
             >
                 <app-nav-item
                     [label]="'navigation.home' | translate"
                     route="/"
+                    (activated)="closeMenu()"
                 >
                 </app-nav-item>
                 <app-nav-item
                     [label]="'navigation.about' | translate"
                     route="/about"
+                    (activated)="closeMenu()"
                 >
                 </app-nav-item>
                 <app-nav-item
                     [label]="'navigation.projects' | translate"
                     route="/projects"
+                    (activated)="closeMenu()"
                 >
                 </app-nav-item>
                 <app-nav-item
                     [label]="'navigation.contact' | translate"
                     route="/contact"
+                    (activated)="closeMenu()"
                 >
                 </app-nav-item>
             </nav>
