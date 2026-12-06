@@ -25,7 +25,6 @@ import { OtherProjects } from '../../components/other-projects/other-projects';
 export class Projects {
   private readonly projectService = inject(ProjectService);
   private readonly destroyRef = inject(DestroyRef);
-  readonly title = input.required<string>();
   readonly projects = signal<readonly Project[]>([]);
   readonly status = signal<LoadStatus>('loading');
 
