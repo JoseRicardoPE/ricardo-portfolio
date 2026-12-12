@@ -14,6 +14,8 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Project } from '../../models/project.model';
 import { LoadStatus } from '../../../../shared/models/load-status.model';
 import { OtherProjects } from '../../components/other-projects/other-projects';
+import { catchError, EMPTY, finalize } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-projects',
@@ -36,15 +38,22 @@ export class Projects {
     this.status.set('loading');
     this.projectService
       .getProjects()
-      .pipe(takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        catchError((error: HttpErrorResponse) => {
+          console.error('Error loading projects:', error);
+          this.status.set('error');
+          return EMPTY;
+        }),
+        finalize(() => {
+          console.log('Petición finalizada');
+        }),
+        takeUntilDestroyed(this.destroyRef)
+      )
       .subscribe({
         next: ({ data }) => {
           this.projects.set(data);
           this.status.set(data.length > 0 ? 'success' : 'empty');
-        },
-        error: () => {
-          this.status.set('error');
-        },
+        }
       });
   }
 }
